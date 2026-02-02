@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Ramadan Love</title>
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+/* صفحة الباسورد */
+#loginPage {
+    height: 100vh;
+    background: pink;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+/* صفحة الاسم */
+#namePage {
+    height: 100vh;
+    background: pink;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+input {
+    padding: 10px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    background: red;
+    color: white;
+    cursor: pointer;
+}
+
+/* القلوب المتطايرة */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 4s linear forwards;
+    font-size: 20px;
+    top: 0;
+}
+
+@keyframes float {
+    0% {transform: translateY(0);}
+    100% {transform: translateY(-100px); opacity: 0;}
+}
+
+/* صفحة المحتوى */
+#mainPage {
+    display: none;
+    min-height: 100vh;
+    background: linear-gradient(pink, #ffb6c1);
+    padding: 30px 0;
+}
+
+.topNames {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.topNames span {
+    background: red;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin: 10px;
+    display: inline-block;
+}
+
+.content {
+    width: 60%;
+    margin: 30px auto;
+    background: rgba(255,255,255,0.7);
+    padding: 20px;
+    border-radius: 20px;
+    line-height: 1.9;
+    font-size: 20px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<!-- صفحة الباسورد -->
+<div id="loginPage">
+    <h2>ادخل الباسورد 💖</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="checkPass()">دخول</button>
+</div>
+
+<!-- صفحة الاسم -->
+<div id="namePage">
+    <h2>اكتب اسمك 💖</h2>
+    <input type="text" id="nameInput" placeholder="الاسم">
+    <button onclick="checkName()">دخول</button>
+</div>
+
+<!-- صفحة المحتوى -->
+<div id="mainPage">
+
+    <div class="topNames">
+        <span>عمر ❤️</span>
+        <span>شهد ❤️</span>
+    </div>
+
+    <div class="content">
+        كل سنة وانتي طيبة يا أجمل إنسانة دخلت حياتي 🌙💖 <br><br>
+
+        اول رمضان ليا معاكي وتقريبا كده هيكون احلي رمضان <br><br>
+
+        رغم إن بينا مسافة بس وجودك في حياتي بيفرق معايا بجد <br>
+        كلامنا البسيط بيهون عليا يومي <br>
+        ووجودك في يومي بيخليني أبص للدنيا بنظرة احسن عشان انتي موجودة معايا <br><br>
+
+        يمكن لسه مقابلناش بعض <br>
+        بس إحساسي ناحيتك حقيقي و بجد انا بحبك من كل قلبي يا احلي شوشو <br><br>
+
+        ومع الوقت حاسس إنك بقيتي قريبة لقلبي جدا <br><br>
+
+        بدعي في الشهر الكريم إنك تكوني معايا دايما ونكون مع بعض اسعد اكتر <br>
+        ويجمع بينا في الحلال إن شاء الله <br><br>
+
+        كل رمضان وإنتي بخير واجمل انسانة عرفتها <br>
+        وإن شاء الله تكون أيامك مليانة راحة وفرح ونجاح <br>
+        وربنا يبعد عننا احمد ابن عمك ده عشان حاسس انو هيبوظ حياتنا
+    </div>
+
+</div>
+
+<script>
+// صفحة الباسورد
+function checkPass() {
+    var p = document.getElementById("pass").value;
+    if (p === "1234") {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("namePage").style.display = "flex";
+    } else {
+        alert("الباسورد غلط ❌");
+    }
+}
+
+// صفحة الاسم
+function checkName() {
+    var n = document.getElementById("nameInput").value.trim().toLowerCase();
+    if (n === "شوشو") {
+        document.getElementById("namePage").style.display = "none";
+        document.getElementById("mainPage").style.display = "block";
+    } else {
+        alert("الاسم غلط ❌");
+    }
+}
+
+// إنشاء قلوب متطايرة فقط في الصفحات الأولى (login + namePage)
+function createHeart(pageId) {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.innerHTML = "❤";
+    document.getElementById(pageId).appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+}
+
+// قلوب أكثر كثافة للصفحات الأولى
+setInterval(() => {
+    if (document.getElementById("loginPage").style.display !== "none") {
+        for (let i=0; i<3; i++) createHeart("loginPage");
+    }
+    if (document.getElementById("namePage").style.display !== "none") {
+        for (let i=0; i<3; i++) createHeart("namePage");
+    }
+}, 300);
+</script>
+
+</body>
+</html>
